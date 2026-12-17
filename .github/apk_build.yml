@@ -1,0 +1,168 @@
+name: Build & Distribute Chicalos APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: 'read'
+  id-token: 'write'
+
+jobs:
+  build-and-distribute:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout chicalos_app dan matrix_sphere berdampingan
+      - name: Checkout chicalos_app
+        uses: actions/checkout@v4
+        with:
+          path: chicalos_app
+
+      - name: Checkout matrix_sphere
+        uses: actions/checkout@v4
+        with:
+          repository: dani6385/MatrixSphere
+          path: matrix_sphere
+
+      # 2. Environment Java & Flutter
+      - name: Set up Java 17 for Android
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Cache Gradle Packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-chicalos-${{ runner.os }}-${{ hashFiles('chicalos_app/**/android/**/*.gradle*', 'chicalos_app/**/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-chicalos-${{ runner.os }}-
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      # 3. Auto increment version di chicalos_app/pubspec.yaml
+      - name: Auto Increment Version in pubspec.yaml
+        shell: bash
+        run: |
+          PUBSPEC_PATH="chicalos_app/pubspec.yaml"
+          RUN_NUM="${{ github.run_number }}"
+
+          if [ -f "$PUBSPEC_PATH" ]; then
+            VERSION_LINE=$(grep '^version:' "$PUBSPEC_PATH" | head -n 1)
+            RAW_VERSION=$(echo "$VERSION_LINE" | awk '{print $2}' | tr -d '"' | tr -d "'")
+            CURRENT_NAME=$(echo "$RAW_VERSION" | cut -d '+' -f 1)
+            [ -z "$CURRENT_NAME" ] && CURRENT_NAME="1.1.1"
+
+            MAJOR=$(echo "$CURRENT_NAME" | cut -d '.' -f 1)
+            MINOR=$(echo "$CURRENT_NAME" | cut -d '.' -f 2)
+            PATCH=$(echo "$CURRENT_NAME" | cut -d '.' -f 3)
+
+            [ -z "$MAJOR" ] && MAJOR="1"
+            [ -z "$MINOR" ] && MINOR="1"
+            [ -z "$PATCH" ] && PATCH="1"
+
+            NEXT_PATCH=$((PATCH + 1))
+            NEW_VERSION="${MAJOR}.${MINOR}.${NEXT_PATCH}+${RUN_NUM}"
+            echo "Versi baru: $NEW_VERSION"
+            sed -i "s/^version:.*/version: $NEW_VERSION/" "$PUBSPEC_PATH"
+          fi
+
+      # 4. Setup Release Keystore & key.properties
+      - name: Setup Release Keystore & key.properties
+        shell: bash
+        run: |
+          ANDROID_DIR="chicalos_app/android"
+          APP_ANDROID_DIR="chicalos_app/android/app"
+
+          mkdir -p "$APP_ANDROID_DIR"
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$APP_ANDROID_DIR/release.jks"
+
+          cat <<EOF > "$ANDROID_DIR/key.properties"
+          storePassword=${{ secrets.STORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=release.jks
+          EOF
+
+      # 5. Get Dependencies & Build Release APK
+      - name: Build APK Release (with exponential backoff on 429)
+        working-directory: chicalos_app
+        shell: bash
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=60000"
+          API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY_ANDROID }}
+          IMGBB_KEY: ${{ secrets.IMGBB_API_KEY }}
+          STREAM_KEY: ${{ secrets.DEFAULT_STREAM_KEY }}
+        run: |
+          flutter pub get
+
+          MAX_RETRIES=4
+          COUNT=0
+          until flutter build apk --release \
+            --dart-define="GOOGLE_MAPS_API_KEY=${API_KEY}" \
+            --dart-define="IMGBB_API_KEY=${IMGBB_KEY}" \
+            --dart-define="DEFAULT_STREAM_KEY=${STREAM_KEY}" \
+            -Ptarget="lib/main.dart" \
+            -Pgoogle-maps-api-key="${API_KEY}"; do
+            COUNT=$((COUNT + 1))
+            if [ "$COUNT" -ge "$MAX_RETRIES" ]; then
+              echo "Gagal build setelah $MAX_RETRIES percobaan."
+              exit 1
+            fi
+            find ~/.gradle/caches -name "*.lock" -delete 2>/dev/null || true
+            WAIT_TIME=$((COUNT * 30))
+            echo "Mencoba ulang ($COUNT/$MAX_RETRIES) dalam ${WAIT_TIME} detik..."
+            sleep "$WAIT_TIME"
+          done
+
+      - name: Get Commit Message
+        id: get_commit
+        working-directory: chicalos_app
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          echo "COMMIT_MSG<<EOF" >> $GITHUB_ENV
+          echo "$COMMIT_MSG" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      # 6. Autentikasi Google Cloud & Distribusi ke Firebase App Distribution
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@v2'
+        with:
+          workload_identity_provider: 'projects/359008687014/locations/global/workloadIdentityPools/github-matrixsphere-pool/providers/github-provider'
+          service_account: 'github-actions-deployer@matrixsphere-c3de9.iam.gserviceaccount.com'
+
+      - name: Deploy to App Distribution (Android)
+        working-directory: chicalos_app
+        shell: bash
+        run: |
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+
+          if [ ! -f "$APK_PATH" ]; then
+            echo "Error: File APK tidak ditemukan di $APK_PATH!"
+            exit 1
+          fi
+          echo "File APK ditemukan di: $APK_PATH"
+
+          npx --yes firebase-tools@latest appdistribution:distribute "$APK_PATH" \
+            --app "1:591324252214:android:71b9c28180379cc60b7097" \
+            --groups "sphere" \
+            --project "matrixsphere-c3de9" \
+            --release-notes "${{ env.COMMIT_MSG }}"
+
+      # 7. Upload APK Artifact
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chicalos-app-release-apk
+          path: chicalos_app/build/app/outputs/flutter-apk/app-release.apk
