@@ -1,0 +1,207 @@
+{
+  "project_info": {
+    "project_number": "359008687014",
+    "firebase_url": "https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "matrixsphere-c3de9",
+    "storage_bucket": "matrixsphere-c3de9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359008687014:android:5d4520e5c7636fcaa9f567",
+        "android_client_info": {
+          "package_name": "com.admin.mikrotik"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "359008687014-11t32kp6ae9kdn9tidu8eso8ko03hjed.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shop.sphere"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359008687014:android:d871fc993b845d22a9f567",
+        "android_client_info": {
+          "package_name": "com.client.connectivity"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "359008687014-11t32kp6ae9kdn9tidu8eso8ko03hjed.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shop.sphere"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359008687014:android:4abea64449f5e96da9f567",
+        "android_client_info": {
+          "package_name": "com.matrix.sphere"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "359008687014-11t32kp6ae9kdn9tidu8eso8ko03hjed.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shop.sphere"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359008687014:android:cd4bea378b5c81cba9f567",
+        "android_client_info": {
+          "package_name": "com.seller.sphere"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "359008687014-fqet5k1vhp0rns0896bfc4qbpor11fca.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.seller.sphere",
+            "certificate_hash": "01f6ab12b0cdced69ac58aa9cf44aff0a8a04697"
+          }
+        },
+        {
+          "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "359008687014-11t32kp6ae9kdn9tidu8eso8ko03hjed.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shop.sphere"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359008687014:android:1da049a4e32eeb54a9f567",
+        "android_client_info": {
+          "package_name": "com.shop.sphere"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "359008687014-0b040pkfe3tr3a0ie262t95mc8qvbb37.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shop.sphere",
+            "certificate_hash": "ee93c0cdf4320cb6ffbdae283c16f578a6571115"
+          }
+        },
+        {
+          "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "359008687014-4dopusuard517c1ale40cumspsg7eonm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "359008687014-11t32kp6ae9kdn9tidu8eso8ko03hjed.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shop.sphere"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
