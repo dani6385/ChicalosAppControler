@@ -63,7 +63,7 @@ jobs:
         run: |
           npx firebase-tools deploy \
             --only hosting \
-            --project "matrixsphere-c3de9"
+            --project "smkn-1-cikalongkulon"
 
       # 7. Menyimpan arsip hasil build (Opsional)
       - name: Upload Web Artifact
