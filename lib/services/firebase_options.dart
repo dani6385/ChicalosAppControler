@@ -41,53 +41,48 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBpmS92ojH_Sijybi7n6QVRFo9Kyz5U9D8',
-    appId: '1:359008687014:web:58893d479e4a5150a9f567',
-    messagingSenderId: '359008687014',
-    projectId: 'matrixsphere-c3de9',
-    authDomain: 'matrixsphere-c3de9.firebaseapp.com',
-    databaseURL: 'https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'matrixsphere-c3de9.firebasestorage.app',
-    measurementId: 'G-XKLPW1R0YX',
+    apiKey: 'AIzaSyD4bbMGlTa-Dbfzo6zi_Rm9lJiTkakPG34',
+    appId: '1:591324252214:web:123a136749c8f7300b7097',
+    messagingSenderId: '591324252214',
+    projectId: 'smkn-1-cikalongkulon',
+    authDomain: 'smkn-1-cikalongkulon.firebaseapp.com',
+    storageBucket: 'smkn-1-cikalongkulon.firebasestorage.app',
+    measurementId: 'G-67L3L8NLXP',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAFAyd8hhswA_fsYlzhW6oCdu6irzs7yaA',
-    appId: '1:359008687014:android:5d4520e5c7636fcaa9f567',
-    messagingSenderId: '359008687014',
-    projectId: 'matrixsphere-c3de9',
-    databaseURL: 'https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'matrixsphere-c3de9.firebasestorage.app',
+    apiKey: 'AIzaSyAO5Qm1ReOTtsShs01X6NThv-XML9czcnI',
+    appId: '1:591324252214:android:71b9c28180379cc60b7097',
+    messagingSenderId: '591324252214',
+    projectId: 'smkn-1-cikalongkulon',
+    storageBucket: 'smkn-1-cikalongkulon.firebasestorage.app',
   );
+
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBINvlwwv6WoKi3OPSw4Js5kPtEzXi0BRE',
-    appId: '1:359008687014:ios:7f1479fb9c13aa0da9f567',
-    messagingSenderId: '359008687014',
-    projectId: 'matrixsphere-c3de9',
-    databaseURL: 'https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'matrixsphere-c3de9.firebasestorage.app',
-    iosClientId: '359008687014-l3cjapj4icbeouk1d3avjq2h18mqch5k.apps.googleusercontent.com',
-    iosBundleId: 'com.admin.mikrotik',
+    apiKey: 'AIzaSyAb8rIHPolKud4wp-kL7xG4C610ZofMZsY',
+    appId: '1:591324252214:ios:9e52eaf33bc88d790b7097',
+    messagingSenderId: '591324252214',
+    projectId: 'smkn-1-cikalongkulon',
+    storageBucket: 'smkn-1-cikalongkulon.firebasestorage.app',
+    iosBundleId: 'chicalos.controler',
   );
+
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBINvlwwv6WoKi3OPSw4Js5kPtEzXi0BRE',
-    appId: '1:359008687014:ios:f904aec125985675a9f567',
-    messagingSenderId: '359008687014',
-    projectId: 'matrixsphere-c3de9',
-    databaseURL: 'https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'matrixsphere-c3de9.firebasestorage.app',
-    iosClientId: '359008687014-euv5lou9t68l23o2h9odu29n23cs42d8.apps.googleusercontent.com',
-    iosBundleId: 'com.admin.mikrotikApp',
+    apiKey: 'AIzaSyAb8rIHPolKud4wp-kL7xG4C610ZofMZsY',
+    appId: '1:591324252214:ios:47bc47dee175bf0d0b7097',
+    messagingSenderId: '591324252214',
+    projectId: 'smkn-1-cikalongkulon',
+    storageBucket: 'smkn-1-cikalongkulon.firebasestorage.app',
+    iosBundleId: 'com.chicalos.controler',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBpmS92ojH_Sijybi7n6QVRFo9Kyz5U9D8',
-    appId: '1:359008687014:web:bd769adad05d4a2fa9f567',
-    messagingSenderId: '359008687014',
-    projectId: 'matrixsphere-c3de9',
-    authDomain: 'matrixsphere-c3de9.firebaseapp.com',
-    databaseURL: 'https://matrixsphere-c3de9-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'matrixsphere-c3de9.firebasestorage.app',
-    measurementId: 'G-WE4ZBSSFWC',
+    apiKey: 'AIzaSyD4bbMGlTa-Dbfzo6zi_Rm9lJiTkakPG34',
+    appId: '1:591324252214:web:894e52caa1fb9b720b7097',
+    messagingSenderId: '591324252214',
+    projectId: 'smkn-1-cikalongkulon',
+    authDomain: 'smkn-1-cikalongkulon.firebaseapp.com',
+    storageBucket: 'smkn-1-cikalongkulon.firebasestorage.app',
+    measurementId: 'G-YCEBH962BQ',
   );
 }
