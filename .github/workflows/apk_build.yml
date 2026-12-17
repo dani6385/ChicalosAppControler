@@ -11,10 +11,11 @@ permissions:
   id-token: 'write'
 
 jobs:
-  build-apk:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout kedua repo berdampingan di workspace runner
       - name: Checkout chicalos_app
         uses: actions/checkout@v4
         with:
@@ -23,26 +24,23 @@ jobs:
       - name: Checkout matrix_sphere
         uses: actions/checkout@v4
         with:
+          # Ganti <OWNER> dengan username/org GitHub yang sesuai
           repository: dani6385/MatrixSphere
-          path: matrix_sphere
+          # Jika matrix_sphere public, hapus baris token di bawah; jika private, buat Secret GH_PAT
+          # token: ${{ secrets.GH_PAT }}
+          path: matrixsphere
 
-      - name: Set up Java 17 for Android
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-          cache: gradle
-
+      # 2. Menyiapkan Environment Flutter
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
+      # 3. Mengambil dependensi package di dalam chicalos_app
       - name: Get Dependencies
-        run: |
-          flutter clean
-          flutter pub get
+        working-directory: chicalos_app
+        run: flutter pub get
 
       - name: Build APK
         env:
