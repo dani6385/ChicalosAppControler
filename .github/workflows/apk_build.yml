@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: dani6385/MatrixSphere
-          path: matrix_sphere
+          path: matrixsphere
 
       # 2. Environment Java & Flutter
       - name: Set up Java 17 for Android
