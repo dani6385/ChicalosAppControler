@@ -40,7 +40,9 @@ jobs:
       # 3. Mengambil dependensi package di dalam chicalos_app
       - name: Get Dependencies
         working-directory: chicalos_app
-        run: flutter pub get
+        run: |
+          flutter clean
+          flutter pub get
 
       - name: Build APK
         env:
