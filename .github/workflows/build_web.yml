@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Mengambil kode dari repository
+      # 1. Checkout kedua repo berdampingan di workspace runner
       - name: Checkout chicalos_app
         uses: actions/checkout@v4
         with:
@@ -24,8 +24,10 @@ jobs:
       - name: Checkout matrix_sphere
         uses: actions/checkout@v4
         with:
+          # Ganti <OWNER> dengan username/org GitHub yang sesuai
           repository: <OWNER>/matrix_sphere
-          token: ${{ secrets.GH_PAT }} # jika repo matrix_sphere private
+          # Jika matrix_sphere public, hapus baris token di bawah; jika private, buat Secret GH_PAT
+          token: ${{ secrets.GH_PAT }}
           path: matrix_sphere
 
       # 2. Menyiapkan Environment Flutter
@@ -35,12 +37,14 @@ jobs:
           channel: 'stable'
           cache: true
 
-      # 3. Mengambil dependensi package
+      # 3. Mengambil dependensi package di dalam chicalos_app
       - name: Get Dependencies
+        working-directory: chicalos_app
         run: flutter pub get
 
       # 4. Melakukan Kompilasi Build Web
       - name: Build Flutter Web Release
+        working-directory: chicalos_app
         run: flutter build web --release
 
       # 5. Autentikasi Google Cloud (Untuk Firebase Hosting)
@@ -53,6 +57,7 @@ jobs:
 
       # 6. Mengirim hasil build ke Firebase Hosting
       - name: Deploy to Firebase Hosting
+        working-directory: chicalos_app
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
@@ -65,4 +70,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: web-build-output
-          path: build/web/
+          path: chicalos_app/build/web/
