@@ -95,18 +95,18 @@ jobs:
           EOF
 
       # 5. Get Dependencies & Build Release APK
-      - name: Build APK Release (with exponential backoff on 429)
+      - name: Build APK Release (with backoff & cache cleanup on 429)
         working-directory: chicalos_app
         shell: bash
         env:
-          GRADLE_OPTS: "-Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=60000"
+          GRADLE_OPTS: "-Dorg.gradle.workers.max=1 -Dorg.gradle.daemon=false -Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
           API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY_ANDROID }}
           IMGBB_KEY: ${{ secrets.IMGBB_API_KEY }}
           STREAM_KEY: ${{ secrets.DEFAULT_STREAM_KEY }}
         run: |
           flutter pub get
 
-          MAX_RETRIES=4
+          MAX_RETRIES=5
           COUNT=0
           until flutter build apk --release \
             --dart-define="GOOGLE_MAPS_API_KEY=${API_KEY}" \
@@ -116,14 +116,19 @@ jobs:
             -Pgoogle-maps-api-key="${API_KEY}"; do
             COUNT=$((COUNT + 1))
             if [ "$COUNT" -ge "$MAX_RETRIES" ]; then
-              echo "Gagal build setelah $MAX_RETRIES percobaan."
+              echo "Gagal build setelah $MAX_RETRIES percobaan karena rate limit / error jaringan."
               exit 1
             fi
-            find ~/.gradle/caches -name "*.lock" -delete 2>/dev/null || true
-            WAIT_TIME=$((COUNT * 30))
-            echo "Mencoba ulang ($COUNT/$MAX_RETRIES) dalam ${WAIT_TIME} detik..."
+
+            pkill -f "GradleDaemon" 2>/dev/null || true
+            find "$HOME/.gradle/caches" -name "*.lock" -delete 2>/dev/null || true
+            rm -rf "$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin" 2>/dev/null || true
+
+            WAIT_TIME=$((COUNT * 45))
+            echo "Terkena rate limit (429) / error sementara. Mencoba ulang ($COUNT/$MAX_RETRIES) dalam ${WAIT_TIME} detik..."
             sleep "$WAIT_TIME"
           done
+
 
       - name: Get Commit Message
         id: get_commit
