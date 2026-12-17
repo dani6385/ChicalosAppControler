@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           # Ganti <OWNER> dengan username/org GitHub yang sesuai
-          repository: <OWNER>/matrix_sphere
+          repository: dani6385/MatrixSphere
           # Jika matrix_sphere public, hapus baris token di bawah; jika private, buat Secret GH_PAT
           token: ${{ secrets.GH_PAT }}
           path: matrix_sphere
