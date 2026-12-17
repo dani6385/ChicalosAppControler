@@ -28,7 +28,7 @@ jobs:
           repository: dani6385/MatrixSphere
           # Jika matrix_sphere public, hapus baris token di bawah; jika private, buat Secret GH_PAT
           # token: ${{ secrets.GH_PAT }}
-          path: matrix_sphere
+          path: matrixsphere
 
       # 2. Menyiapkan Environment Flutter
       - name: Set up Flutter
