@@ -16,8 +16,17 @@ jobs:
 
     steps:
       # 1. Mengambil kode dari repository
-      - name: Checkout Code
+      - name: Checkout chicalos_app
         uses: actions/checkout@v4
+        with:
+          path: chicalos_app
+
+      - name: Checkout matrix_sphere
+        uses: actions/checkout@v4
+        with:
+          repository: <OWNER>/matrix_sphere
+          token: ${{ secrets.GH_PAT }} # jika repo matrix_sphere private
+          path: matrix_sphere
 
       # 2. Menyiapkan Environment Flutter
       - name: Set up Flutter

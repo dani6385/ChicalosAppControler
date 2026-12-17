@@ -15,17 +15,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout chicalos_app
+      - name: Checkout Code
         uses: actions/checkout@v4
-        with:
-          path: chicalos_app
-
-      - name: Checkout matrix_sphere
-        uses: actions/checkout@v4
-        with:
-          repository: <OWNER>/matrix_sphere
-          token: ${{ secrets.GH_PAT }} # jika repo matrix_sphere private
-          path: matrix_sphere
 
       - name: Set up Java 17 for Android
         uses: actions/setup-java@v4
