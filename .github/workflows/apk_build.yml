@@ -44,7 +44,9 @@ jobs:
           flutter clean
           flutter pub get
 
+      # 4. Build APK release dari dalam folder chicalos_app
       - name: Build APK
+        working-directory: chicalos_app
         env:
           API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY_ANDROID }}
           IMGBB_KEY: ${{ secrets.IMGBB_API_KEY }}
@@ -57,6 +59,7 @@ jobs:
             -Ptarget="lib/main.dart" \
             -Pgoogle-maps-api-key="${API_KEY}"
 
+      # 5. Mengunggah artefak APK
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
